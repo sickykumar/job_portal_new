@@ -1,139 +1,156 @@
-# 🚀 PathKhojo — Autonomous Enterprise AI Job & Career Navigator
+<div align="center">
 
-[![Node.js](https://img.shields.io/badge/Node.js-v20+-green.svg)](https://nodejs.org/)
-[![React](https://img.shields.io/badge/React-v19+-blue.svg)](https://react.dev/)
-[![Tailwind CSS](https://img.shields.io/badge/TailwindCSS-v3+-38bdf8.svg)](https://tailwindcss.com/)
-[![MongoDB](https://img.shields.io/badge/MongoDB-Atlas-47a248.svg)](https://www.mongodb.com/)
-[![Google Gemini AI](https://img.shields.io/badge/Google_Gemini-2.5_Flash-orange.svg)](https://deepmind.google/technologies/gemini/)
-[![Security](https://img.shields.io/badge/Security-0_Vulnerabilities-emerald.svg)](https://pathkhojo.sickykumar.in)
+# PathKhojo — Autonomous AI Job & Career Navigator
 
-> **PathKhojo** ("पाथ खोजो" — Career Pathway Navigator) is an autonomous, production-grade hiring and career development platform built with high performance, role-isolated architecture, Google Gemini AI integration, real-time meeting automations, modular email systems, and zero cold-start delay engineering.
+**A production-grade full-stack hiring, ATS intelligence, and career platform built with React 19, Express 5, MongoDB, and Google Gemini AI.**
 
----
+[![Live Platform](https://img.shields.io/badge/Live-pathkhojo.sickykumar.in-10b981?style=for-the-badge)](https://pathkhojo.sickykumar.in)
+[![React](https://img.shields.io/badge/React-19-61DAFB?style=for-the-badge&logo=react&logoColor=black)](https://react.dev/)
+[![Express](https://img.shields.io/badge/Express-5-000000?style=for-the-badge&logo=express)](https://expressjs.com/)
+[![MongoDB](https://img.shields.io/badge/MongoDB-Atlas-47A248?style=for-the-badge&logo=mongodb&logoColor=white)](https://www.mongodb.com/)
+[![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-3-38BDF8?style=for-the-badge&logo=tailwindcss&logoColor=black)](https://tailwindcss.com/)
+[![Google Gemini](https://img.shields.io/badge/Google_Gemini-AI-F97316?style=for-the-badge&logo=googlegemini&logoColor=white)](https://deepmind.google/technologies/gemini/)
 
-## 👨‍💻 Author & Engineering Credits
+[**Visit Live App**](https://pathkhojo.sickykumar.in) · [**Author Portfolio**](https://sickykumar.in) · [**Report Bug**](https://github.com/sickykumar/job_portal_new/issues)
 
-- **Creator & Lead Architect**: [Sicky Kumar](https://sickykumar.in)
-- **Live Platform URL**: [https://pathkhojo.sickykumar.in](https://pathkhojo.sickykumar.in)
-- **Author Portfolio & Official Website**: [https://sickykumar.in](https://sickykumar.in)
-- **Security & Incident Contact**: [connect@sickykumar.in](mailto:connect@sickykumar.in)
+</div>
 
 ---
 
-## 🌟 Key Highlights & Architectural Modules
+## Overview
 
-### 1. 🛡️ Triple-Role Security & Governance
-- **Role Isolation**: Strict URL guards, token-based verification, and API-level IDOR protection for **Candidates**, **Recruiters**, and **Super Admins**.
-- **Super Admin Isolation**: Super Admin operates under a dedicated master governance model (`isSuperAdmin: true`) with complete isolation from public signups and strict authentication verification.
-- **Security Breach Auto-Alerting**: Any unauthorized or brute-force administrative access attempts trigger immediate alerts routed directly to the system architect at `connect@sickykumar.in` with client IP, timestamp, and user-agent context.
-- **Strict Input Validation**: Validated via **Zod** across every API contract. Zero insecure legacy dependencies with 100% clean audit (`npm audit`).
-
-### 2. ⚡ Autonomous Cold-Start Immunity Engine
-- **Active Keep-Alive Daemon**: Background ping cycle (`utils/keepAlive.js`) executing every 10 minutes to prevent free-tier hosting platforms (Render, Railway, Fly.io) from spinning down into cold-sleep.
-- **Client Fallback Warmup Banner**: Lightweight frontend warmup detector (`ServerWarmupBanner.jsx`) polling `/api/health` with animated recovery indicator so users never experience dropped requests or unresponsive interfaces.
-
-### 3. 🧠 Google Gemini AI Suite (Plain-Text Formatting)
-- **Multi-Model Fallback Cascade**: High availability routing (`gemini-flash-lite-latest` ➔ `gemini-flash-latest` ➔ `gemini-2.5-flash` ➔ `gemini-3.6-flash`) with 429 quota protection.
-- **Resume Fit Analyzer**: In-depth candidate match percentage and skill gap recommendations powered by real PDF text parsing (`pdf-parse-fork`).
-- **AI Career Coach & Interview Simulator**: Technical mock interview scenarios, salary counter-offer negotiation scripts, and STAR framework builder.
-- **Auto-Generators**: One-click AI Bio generation, Job Description creation, and interview evaluation notes.
-
-### 4. ✉️ Modular Enterprise Email Architecture
-Located in `Backend/emailTemplates/`:
-- `authOtp.template.js` — Two-factor authentication & password recovery OTP delivery
-- `registrationWelcome.template.js` — Candidate & Recruiter personalized onboarding
-- `jobAlert.template.js` — Instant job match alerts
-- `newsletterWelcome.template.js` — Weekly curated tech digest welcome
-- `recruiterBroadcast.template.js` — Direct candidate skill-match blast
-- `contactSupport.template.js` — User acknowledgment & Admin support dispatch
-- `loginSecurityAlert.template.js` — Device sign-in notification
-- `securityBreachAlert.template.js` — Real-time unauthorized access alerts to `connect@sickykumar.in`
-
-### 5. 💼 Opportunity Ecosystem
-- **Comprehensive Listings**: Jobs, Remote Tech Roles, Internships, Hackathons, and Skill Quizzes with custom application workflows.
-- **Kanban & Funnel Intelligence**: Recruiter candidate pipeline tracking (`pending` ➔ `shortlisted` ➔ `interview` ➔ `accepted` ➔ `hired` ➔ `rejected`).
-- **Google Calendar & Meet Automation**: Integrated meeting generator for scheduled candidate interviews with auto-generated ICS calendar attachments.
+**PathKhojo** ("पाथ खोजो") connects **Candidates**, **Recruiters**, and **Super Admins** inside a role-isolated hiring ecosystem. It pairs an AI-powered career suite (ATS Resume Checker, AI Career Coach, Resume Center) with recruiter pipeline tools, hackathons, internships, skill quizzes, and automated email/calendar workflows.
 
 ---
 
-## 📂 Project Architecture
+## Key Features by Role
 
+| Role | Capabilities |
+| --- | --- |
+| **Candidate** | Browse & filter Jobs, Internships, Hackathons, and Skill Quizzes; one-click apply; track application status; manage Resume Center; subscribe to Job Alerts; use ATS Resume Checker & AI Career Coach |
+| **Recruiter** | Create & manage company profiles; post & edit job listings; track applicants across stages (`pending` → `shortlisted` → `interview` → `accepted` / `hired` / `rejected`); schedule interviews with ICS calendar invites; send candidate broadcasts |
+| **Super Admin** | Isolated governance dashboard (`isSuperAdmin: true`); platform oversight, company/user moderation, and real-time security breach alerting |
+
+---
+
+## Core Engineering Highlights
+
+### 1. Security & Validation
+- **Role-Isolated Guards:** Strict JWT authentication, role-based middleware, and IDOR protection across Candidate, Recruiter, and Super Admin endpoints.
+- **Input & HTTP Hardening:** Request contracts validated with **Zod**, protected by **Helmet**, **CORS**, and **express-rate-limit**.
+- **Security Breach Alerting:** Unauthorized or brute-force admin access attempts trigger immediate email alerts with IP, timestamp, and user-agent context.
+
+### 2. Google Gemini AI Suite
+- **ATS Resume Checker:** Parses uploaded PDF resumes (`pdf-parse-fork`) to compute job match scores and highlight skill gaps.
+- **AI Career Coach:** Interactive mock interview preparation, salary negotiation guidance, and STAR framework coaching.
+- **Multi-Model Fallback:** Resilient model routing (`@google/genai`) with rate-limit handling.
+
+### 3. Cold-Start Immunity & Observability
+- **Keep-Alive Daemon:** Periodic background health ping (`utils/keepAlive.js`) to reduce free-tier server sleep.
+- **Frontend Warmup Banner:** `ServerWarmupBanner.jsx` polls `/api/health` and keeps users informed if the backend is waking up.
+
+### 4. Modular Email System
+Built with **Nodemailer** and **Resend** under `Backend/emailTemplates/`:
+- OTP verification & password recovery (`authOtp.template.js`)
+- Candidate & recruiter onboarding (`registrationWelcome.template.js`)
+- Instant job alerts (`jobAlert.template.js`) & newsletter digest (`newsletterWelcome.template.js`)
+- Recruiter broadcasts (`recruiterBroadcast.template.js`)
+- Login & breach security alerts (`loginSecurityAlert.template.js`, `securityBreachAlert.template.js`)
+
+---
+
+## Tech Stack
+
+| Layer | Technologies |
+| --- | --- |
+| **Frontend** | React 19, Vite 8, React Router 7, TanStack Query, Tailwind CSS, Framer Motion, Lucide React, Axios |
+| **Backend** | Node.js, Express 5, Mongoose 9, Zod 4, JWT, Bcryptjs, Helmet, Multer, Cloudinary |
+| **AI & Docs** | `@google/genai`, `pdf-parse-fork` |
+| **Email & Testing** | Nodemailer, Resend, Vitest, Supertest |
+
+---
+
+## Project Structure
+
+```text
+job_portal_new/
+├── Backend/
+│   ├── config/          # Database, Cloudinary & OAuth setup
+│   ├── controllers/     # Auth, Jobs, Companies, Applications, ATS, AI, Admin
+│   ├── emailTemplates/  # Modular HTML email templates
+│   ├── middlewares/     # Auth, role guards, Multer upload, rate limiting
+│   ├── models/          # Mongoose schemas (User, Job, Company, Application, etc.)
+│   ├── routes/          # Express REST API routes
+│   └── utils/           # Zod validators, Keep-Alive, Calendar ICS, Mailer
+└── frontend/
+    ├── public/          # Static assets, manifests, robots.txt, sitemap.xml
+    └── src/
+        ├── components/  # Reusable UI, tables, modals, warmup banner
+        ├── context/     # Auth & theme context
+        ├── hooks/       # Custom React Query & data hooks
+        └── pages/       # Candidate, Recruiter, AI & Super Admin pages
 ```
-Job Portal/
-├── Backend/                    # Node.js & Express API Server
-│   ├── config/                 # DB, Cloudinary & OAuth configuration
-│   ├── controllers/            # Core business logic (auth, job, application, ai, kyc)
-│   ├── emailTemplates/         # Modular production HTML email templates
-│   ├── middlewares/            # Auth, role check, upload & rate-limiting guards
-│   ├── models/                 # Mongoose schemas (User, Job, Company, Application, etc.)
-│   ├── routes/                 # REST API routes
-│   └── utils/                  # Validators, Keep-Alive, Calendar, DataURI & Nodemailer
-├── frontend/                   # Modern React + Vite Application
-│   ├── public/                 # Favicons (3D SVG), manifests, robots.txt & sitemap.xml
-│   ├── src/
-│   │   ├── components/         # Reusable UI cards, tables, kanban & modals
-│   │   ├── context/            # Global state & ThemeContext (Day/Night modes)
-│   │   ├── hooks/              # Custom data fetching & mutation hooks
-│   │   └── pages/              # Candidate, Recruiter & Super Admin consoles
-└── README.md                   # System documentation
-```
 
 ---
 
-## 🛠️ Quick Start & Local Setup
+## Quick Start (Local Development)
 
 ### Prerequisites
-- Node.js v18+ or v20+
-- MongoDB Atlas cluster URI
+- Node.js `v18+` or `v20+`
+- MongoDB Atlas URI
 - Google Gemini API Key
 
-### 1. Clone the Repository
+### 1. Clone the repository
+
 ```bash
 git clone https://github.com/sickykumar/job_portal_new.git
 cd job_portal_new
 ```
 
-### 2. Backend Setup
+### 2. Backend setup
+
 ```bash
 cd Backend
 npm install
 cp .env.example .env
-# Fill in your MONGODB_URI, JWT_SECRET, GEMINI_API_KEY, and SMTP credentials
+# Add your MONGODB_URI, JWT_SECRET, GEMINI_API_KEY, and SMTP/Resend credentials
 npm run dev
 ```
-*Backend server runs on `http://localhost:5000`.*
 
-Run tests:
+Run backend tests:
+
 ```bash
 npm test
 ```
 
-### 3. Frontend Setup
+### 3. Frontend setup
+
 ```bash
 cd ../frontend
 npm install
 npm run dev
 ```
-*Vite frontend starts on `http://localhost:5173`.*
+
+- Backend API: `http://localhost:5000`
+- Frontend Dev Server: `http://localhost:5173`
 
 ---
 
-## 🔐 Environment Variables Guide (`Backend/.env`)
+## Environment Variables (`Backend/.env`)
 
-| Variable | Description | Default / Example |
-| :--- | :--- | :--- |
-| `PORT` | API Server listening port | `5000` |
+| Variable | Description | Example |
+| --- | --- | --- |
+| `PORT` | API server port | `5000` |
 | `MONGODB_URI` | MongoDB Atlas connection string | `mongodb+srv://...` |
-| `JWT_SECRET` | Secret key for access tokens | `your_secret_key` |
-| `GEMINI_API_KEY` | Google Gemini AI key | `your_gemini_key` |
-| `DEVELOPER_EMAIL`| Developer email for security breach alerts | `connect@sickykumar.in` |
-| `SMTP_USER` | Nodemailer sender email address | `your_email@gmail.com` |
-| `SMTP_PASS` | Nodemailer Google App password | `your_app_password` |
-| `CLIENT_URL` | Frontend origin for CORS | `https://pathkhojo.sickykumar.in` |
+| `JWT_SECRET` | Secret key for JWT signing | `your_secret_key` |
+| `GEMINI_API_KEY` | Google Gemini API key | `your_gemini_key` |
+| `DEVELOPER_EMAIL` | Security alert recipient | `connect@sickykumar.in` |
+| `SMTP_USER` | Nodemailer sender email | `your_email@gmail.com` |
+| `SMTP_PASS` | Nodemailer app password | `your_app_password` |
+| `CLIENT_URL` | Allowed frontend CORS origin | `https://pathkhojo.sickykumar.in` |
 
 ---
 
-## 📄 License & Copyright
+## Author & License
 
-Copyright © 2026 [Sicky Kumar](https://sickykumar.in). All rights reserved.  
-PathKhojo — Autonomous Career Intelligence Ecosystem.
+Created by **[Sicky Kumar](https://sickykumar.in)** · Live at **[pathkhojo.sickykumar.in](https://pathkhojo.sickykumar.in)** · Contact: [connect@sickykumar.in](mailto:connect@sickykumar.in)
